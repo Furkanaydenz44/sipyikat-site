@@ -2,6 +2,7 @@
 // sipyikat-web.html is the home page, so it is also served as index.html.
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { buildLegalPages } from "./src/legal-pages.mjs";
 
 const out = "public";
 rmSync(out, { recursive: true, force: true });
@@ -62,6 +63,13 @@ for (const [src, dest, home] of pages) {
   if (home) html = injectBeforeBodyEnd(html, noEmptyHash);
   writeFileSync(`${out}/${dest}`, html);
 }
+
+// Legal pages (/gizlilik, /kvkk, /kullanim-kosullari, /hesap-silme) from legal.json, in the blog page's shell.
+// legal.json comes from the app repo: node scripts/export-legal.mjs <this folder>
+const legal = JSON.parse(readFileSync("legal.json", "utf8"));
+const legalPages = buildLegalPages(versionRefs(readFileSync("blog.html", "utf8"), '"'), legal);
+for (const [dest, html] of legalPages) writeFileSync(`${out}/${dest}`, html);
+console.log(`Legal pages: ${legalPages.map(([f]) => f).join(", ")} (text version ${legal.version})`);
 
 console.log(`Built public/ (pages + img/ + video/ + ${rootFiles.join(", ") || "no root files"})`);
 console.log(`Icon versions: ${Object.values(versioned).join(", ")}`);

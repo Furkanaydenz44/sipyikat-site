@@ -44,13 +44,23 @@ if (existsSync("site.webmanifest")) {
   writeFileSync(`${out}/site.webmanifest`, versionRefs(readFileSync("site.webmanifest", "utf8"), '"'));
 }
 
+// Home page only: keep href="#" links (logo, footer placeholders) from adding "#" to the URL.
+const noEmptyHash = `<script>\n${readFileSync("src/no-empty-hash.js", "utf8")}</script>\n`;
+const injectBeforeBodyEnd = (html, snippet) => {
+  const i = html.lastIndexOf("</body>");
+  if (i === -1) throw new Error("</body> not found; cannot inject script");
+  return html.slice(0, i) + snippet + html.slice(i);
+};
+
 const pages = [
-  ["sipyikat-web.html", "index.html"],
-  ["sipyikat-web.html", "sipyikat-web.html"],
-  ["blog.html", "blog.html"],
+  ["sipyikat-web.html", "index.html", true],
+  ["sipyikat-web.html", "sipyikat-web.html", true],
+  ["blog.html", "blog.html", false],
 ];
-for (const [src, dest] of pages) {
-  writeFileSync(`${out}/${dest}`, versionRefs(readFileSync(src, "utf8"), '"'));
+for (const [src, dest, home] of pages) {
+  let html = versionRefs(readFileSync(src, "utf8"), '"');
+  if (home) html = injectBeforeBodyEnd(html, noEmptyHash);
+  writeFileSync(`${out}/${dest}`, html);
 }
 
 console.log(`Built public/ (pages + img/ + video/ + ${rootFiles.join(", ") || "no root files"})`);

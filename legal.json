@@ -1,7 +1,7 @@
 {
   "note": "Bu dosya uygulama deposundan üretilir (scripts/export-legal.mjs); elle değiştirme.",
-  "version": "v7-2026-12",
-  "updated": "07.12.2026",
+  "version": "v8-2026-12",
+  "updated": "10.12.2026",
   "docs": {
     "terms": {
       "title": "Kullanım Koşulları",
@@ -17,6 +17,7 @@
         "- Yıkama ücreti uygulama dışında, doğrudan müşteri ile yıkamacı arasında ödenir. Şıpyıkat bu ödemeye aracılık etmez.",
         "- Uygulamada gösterilen fiyatlar yıkamacıların kendi belirlediği fiyatlardır ve konuma göre değişebilir.",
         "## 3. Hesap",
+        "- Şıpyıkat'ı kullanmak için 18 yaşını doldurmuş olmalısın. Kayıt olurken bunu beyan edersin; 18 yaşından küçük olduğu anlaşılan hesaplar kapatılabilir.",
         "- Kayıt olurken doğru ve güncel bilgi vermelisin. Hesap yalnızca seninle ilgilidir, başkasına devredilemez.",
         "- Hesabına telefon numaran ve şifrenle girersin. Şifreni kimseyle paylaşma; hesabında yapılan işlemlerden sen sorumlusun.",
         "- Hesabını dilediğin zaman dondurabilir ya da silebilirsin. Silme talebi 14 gün sonra tamamlanır; bu sürede giriş yaparsan iptal edebilirsin.",
@@ -161,6 +162,8 @@
         "Verilerini hesabın açık olduğu sürece saklarız. Kapanan sohbetler şikayet ve uyuşmazlık incelemesi için 1 yıl saklanır, sonra kalıcı olarak silinir. Bakiye ve fatura kayıtları mevzuatın öngördüğü süre boyunca tutulur. Hesabını silmek için Hesap silme sayfasına bakabilirsin.",
         "## Web sitesi",
         "sipyikat.com'da üyelik ya da form yoktur ve site reklam ya da takip çerezi kullanmaz. Site, güvenlik ve performans için Cloudflare üzerinden sunulur; Cloudflare saldırıları önlemek için teknik bağlantı bilgilerini (ör. IP adresi) kısa süre işleyebilir. Sitedeki yazı tipi Google Fonts'tan yüklenir.",
+        "## 18 yaş sınırı",
+        "Şıpyıkat 18 yaşından küçükler için değildir ve 18 yaşından küçüklerin verilerini bilerek işlemeyiz. Böyle bir hesap fark edersek kapatır, verilerini hesap silme kurallarına göre sileriz.",
         "## Değişiklikler ve iletişim",
         "Bu politikayı güncelleyebiliriz; güncel metin her zaman bu sayfada ve uygulamada yer alır. Soruların için destek@sipyikat.com adresine yazabilirsin. Veri sorumlusu: [ŞİRKET UNVANI], [ŞİRKET ADRESİ]."
       ]

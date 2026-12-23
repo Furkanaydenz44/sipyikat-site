@@ -1,7 +1,7 @@
 {
   "note": "Bu dosya uygulama deposundan üretilir (scripts/export-legal.mjs); elle değiştirme.",
-  "version": "v8-2026-12",
-  "updated": "10.12.2026",
+  "version": "v9-2026-12",
+  "updated": "23.12.2026",
   "docs": {
     "terms": {
       "title": "Kullanım Koşulları",
@@ -151,7 +151,7 @@
         "- Hizmet sağlayıcılar: Google Cloud / Firebase (sunucu, veritabanı, dosya, kimlik doğrulama; Belçika), Verimor (SMS), Google, Expo ve Apple bildirim servisleri, Google Geocoding (adres koordinatı), Google Firebase Crashlytics (çökme raporları). Bu sağlayıcılar verileri yalnızca bizim adımıza ve hizmeti vermek için işler.",
         "- Kanunen yetkili kurumlar talep ettiğinde.",
         "## Konum",
-        "Konum izni vermek zorunlu değildir; vermezsen ilçeni elle seçersin. Yıkamacının canlı konumu yalnızca o görüşmenin müşterisine görünür, yıkamacı müşterinin konumuna 100 metre yaklaşınca ya da en geç 2 saatte kendiliğinden durur. Konum geçmişi tutulmaz.",
+        "Konum izni vermek zorunlu değildir; vermezsen ilçeni elle seçersin. Yıkamacı \"Konuma git\"e dokunduğunda canlı konumu, izin verdiyse uygulama kapalıyken ya da kullanılmıyorken de (arka planda) alınır. Bu konum yalnızca o görüşmenin müşterisine görünür, yıkamacı müşterinin konumuna 100 metre yaklaşınca ya da en geç 2 saatte kendiliğinden durur. Konum geçmişi tutulmaz.",
         "## Güvenlik",
         "- Uygulama ile sunucu arasındaki tüm bağlantılar şifrelidir.",
         "- Şifren düz olarak saklanmaz; geri çevrilemez biçimde karıştırılır. 5 hatalı denemede hesap 15 dakika kilitlenir.",
@@ -178,7 +178,7 @@
         "- Şıpyıkat uygulamasını aç ve giriş yap.",
         "- Alttaki Hesabım sekmesine dokun.",
         "- Hesabımı düzenle › Hesabımı sil adımlarını izle ve onayla.",
-        "Silme talebin 14 gün sonra tamamlanır. Bu sürede uygulamaya giriş yaparsan talep iptal olur ve hesabın eski hâline döner.",
+        "Silme talebin 14 gün sonra tamamlanır. Bu sürede uygulamaya giriş yapıp talebi iptal edebilirsin; hesabın eski hâline döner.",
         "## Uygulamaya giremiyorsan",
         "Kayıtlı e-posta adresinden destek@sipyikat.com adresine \"Hesap silme talebi\" konulu bir e-posta gönder ve kayıtlı telefon numaranı yaz. Kimliğini doğruladıktan sonra talebini işleme alırız ve sana e-postayla bilgi veririz.",
         "## Neler silinir?",

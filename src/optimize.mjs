@@ -20,6 +20,33 @@ export function extractImages(html, out) {
   });
 }
 
+// The logo drawing (2 x 77 KB) sat in front of the header in the HTML, so the header arrived
+// late. img/opt/<hash of drawing>.svgpart is the same drawing with fewer digits.
+export const smallerLogos = (html) =>
+  html.replace(/(<symbol id="logo(?:-white)?"[^>]*>)([\s\S]*?)(<\/symbol>)/g, (all, open, inner, close) => {
+    const small = `img/opt/${key(inner.replace(/\r\n/g, "\n"))}.svgpart`;
+    return existsSync(small) ? open + readFileSync(small, "utf8") + close : all;
+  });
+
+// The phone mockups are SVGs with blur filters that Safari redraws on the CPU. Use a picture of
+// the finished phone (shadow included, hence the margins) when there is one for exactly this SVG;
+// a changed mockup falls back to the live SVG. Run before extractImages.
+export function phonePictures(html) {
+  let first = true;
+  html = html.replace(/<svg viewBox="0 0 72\.5 150" role="img" aria-label="([^"]*)">[\s\S]*?<\/svg>/g, (svg, label) => {
+    const id = key(svg.replace(/\r\n/g, "\n").replace(/aria-label="[^"]*"/, "").replace(/scr\d/g, "scr"));
+    if (!existsSync(`img/opt/${id}.webp`)) return svg;
+    const load = first ? 'fetchpriority="high"' : 'loading="lazy"';
+    first = false;
+    return `<span class="phone-pic"><img src="img/opt/${id}.webp" alt="${label}" width="900" height="1541" decoding="async" ${load}></span>`;
+  });
+  // Drop the frame drawings once nothing uses them.
+  for (const id of ["iphone-frame", "iphone-island"]) {
+    if (!html.includes(`href="#${id}"`)) html = html.replace(new RegExp(`<symbol id="${id}"[\\s\\S]*?</symbol>\\s*`), "");
+  }
+  return html;
+}
+
 // Blog covers: use the smaller version when there is one for exactly this file.
 export function smallerCovers(html) {
   return html.replace(/"(img\/blog\/[^"]+\.(?:webp|jpg|png))"/g, (all, file) => {
@@ -52,7 +79,7 @@ export function selfHostFonts(html, out) {
 
 // Phones: blurring what is behind the sticky menu on every scroll frame is expensive, and
 // invisible because the menu is 96% opaque.
-const phoneCss = `<style>@media (max-width:1040px){.top.solid{background:rgba(255,255,255,.98);-webkit-backdrop-filter:none;backdrop-filter:none}}.cloud.rest li{animation-play-state:paused}</style>\n`;
+const phoneCss = `<style>.phone-pic{display:block;position:relative;aspect-ratio:72.5/150}.phone-pic img{position:absolute;left:-25%;top:-7.25%;width:150%;max-width:none;height:auto;pointer-events:none}@media (max-width:1040px){.top.solid{background:rgba(255,255,255,.98);-webkit-backdrop-filter:none;backdrop-filter:none}}@media (max-width:640px){:root{--shadow:0 6px 14px rgba(0,160,180,.12)}.top.solid{box-shadow:0 1px 0 var(--line),0 4px 10px rgba(0,60,68,.06)}.top.tint{box-shadow:0 1px 0 rgba(255,255,255,.22),0 4px 10px rgba(0,98,108,.1)}.motion [data-reveal]{transform:translateY(12px);transition-duration:.35s}.motion [data-reveal].in{transform:none}}.cloud.rest li{animation-play-state:paused}</style>\n`;
 export const addPhoneCss = (html) => html.replace("</head>", () => `${phoneCss}</head>`);
 
 // The floating bubbles animate forever; stop them while they are off screen.

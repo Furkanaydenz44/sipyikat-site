@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { buildLegalPages } from "./src/legal-pages.mjs";
-import { addPhoneCss, cacheHeaders, extractImages, restScript, selfHostFonts, smallerCovers } from "./src/optimize.mjs";
+import { addPhoneCss, cacheHeaders, extractImages, phonePictures, restScript, selfHostFonts, smallerCovers, smallerLogos } from "./src/optimize.mjs";
 
 const out = "public";
 rmSync(out, { recursive: true, force: true });
@@ -54,7 +54,7 @@ const injectBeforeBodyEnd = (html, snippet) => {
   return html.slice(0, i) + snippet + html.slice(i);
 };
 
-const optimize = (html) => addPhoneCss(selfHostFonts(smallerCovers(extractImages(html, out)), out));
+const optimize = (html) => addPhoneCss(selfHostFonts(smallerCovers(extractImages(phonePictures(smallerLogos(html)), out)), out));
 
 const pages = [
   ["sipyikat-web.html", "index.html", true],

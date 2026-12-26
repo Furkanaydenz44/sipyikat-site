@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { buildLegalPages } from "./src/legal-pages.mjs";
+import { addPhoneCss, cacheHeaders, extractImages, restScript, selfHostFonts, smallerCovers } from "./src/optimize.mjs";
 
 const out = "public";
 rmSync(out, { recursive: true, force: true });
@@ -53,6 +54,8 @@ const injectBeforeBodyEnd = (html, snippet) => {
   return html.slice(0, i) + snippet + html.slice(i);
 };
 
+const optimize = (html) => addPhoneCss(selfHostFonts(smallerCovers(extractImages(html, out)), out));
+
 const pages = [
   ["sipyikat-web.html", "index.html", true],
   ["sipyikat-web.html", "sipyikat-web.html", true],
@@ -60,7 +63,8 @@ const pages = [
 ];
 for (const [src, dest, home] of pages) {
   let html = versionRefs(readFileSync(src, "utf8"), '"');
-  if (home) html = injectBeforeBodyEnd(html, noEmptyHash);
+  if (home) html = injectBeforeBodyEnd(html, noEmptyHash + restScript);
+  html = optimize(html);
   writeFileSync(`${out}/${dest}`, html);
 }
 
@@ -68,7 +72,8 @@ for (const [src, dest, home] of pages) {
 // legal.json comes from the app repo: node scripts/export-legal.mjs <this folder>
 const legal = JSON.parse(readFileSync("legal.json", "utf8"));
 const legalPages = buildLegalPages(versionRefs(readFileSync("blog.html", "utf8"), '"'), legal);
-for (const [dest, html] of legalPages) writeFileSync(`${out}/${dest}`, html);
+for (const [dest, html] of legalPages) writeFileSync(`${out}/${dest}`, optimize(html));
+writeFileSync(`${out}/_headers`, cacheHeaders);
 console.log(`Legal pages: ${legalPages.map(([f]) => f).join(", ")} (text version ${legal.version})`);
 
 console.log(`Built public/ (pages + img/ + video/ + ${rootFiles.join(", ") || "no root files"})`);
